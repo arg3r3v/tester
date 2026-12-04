@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CHISPERO: Proyectos</title>
   <meta name="description" content="Recorre el espacio de proyectos de Chispero Estudio Creativo.">
   <link rel="icon" type="image/png" href="assets/iconpag.png">
@@ -31,32 +31,42 @@
       --header-shadow: rgba(0, 0, 0, 0.52);
     }
 
-    html, body {
+    html,
+    body {
       height: 100%;
       margin: 0;
-      overflow: hidden;
       font-family: "Roboto", Arial, sans-serif;
     }
 
+    /* Header */
     .site-header {
       position: fixed;
       top: 0;
       right: 0;
       left: 0;
-      z-index: 10001;
-      height: calc(var(--header-height) + env(safe-area-inset-top));
+      z-index: 10003;
+      height: var(--header-height);
       box-sizing: border-box;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 32px;
-      padding: env(safe-area-inset-top) var(--header-padding) 0;
-      background: linear-gradient(180deg, rgba(12,12,12,0.5), rgba(12,12,12,0.26) 48%, transparent);
+      padding:
+        env(safe-area-inset-top)
+        var(--header-padding)
+        0;
+      background: linear-gradient(
+        180deg,
+        rgba(12, 12, 12, 0.5) 0%,
+        rgba(12, 12, 12, 0.26) 48%,
+        rgba(12, 12, 12, 0) 100%
+        );
       pointer-events: none;
     }
 
     .site-brand {
       position: relative;
+      z-index: 1;
       display: inline-flex;
       align-items: center;
       min-height: 44px;
@@ -67,14 +77,23 @@
       line-height: 1;
       letter-spacing: 0.04em;
       text-decoration: none;
-      text-shadow: 0 2px 12px var(--header-shadow), 0 1px 1px rgba(0,0,0,0.8);
+      text-shadow:
+        0 2px 12px var(--header-shadow),
+        0 1px 1px rgba(0, 0, 0, 0.8);
       white-space: nowrap;
       pointer-events: auto;
       transition: opacity 180ms ease;
     }
 
+    .site-brand:hover,
+    .site-brand:focus-visible {
+      color: var(--header-text);
+      opacity: 0.72;
+    }
+
     .site-nav {
       position: relative;
+      z-index: 1;
       display: flex;
       align-items: center;
       justify-content: flex-end;
@@ -87,6 +106,7 @@
       position: relative;
       padding: 10px 0;
       color: var(--header-text);
+      font-family: "Roboto", Arial, sans-serif;
       font-size: clamp(0.78rem, 1.05vw, 0.95rem);
       font-weight: 500;
       letter-spacing: 0.25em;
@@ -110,22 +130,21 @@
       transition: opacity 180ms ease, transform 180ms ease;
     }
 
+    .site-nav a:hover,
+    .site-nav a:focus-visible {
+      color: var(--header-text);
+      opacity: 0.68;
+    }
+
     .site-nav a:hover::after,
-    .site-nav a:focus-visible::after,
-    .site-nav a[aria-current="page"]::after {
+    .site-nav a:focus-visible::after {
       opacity: 1;
       transform: scaleX(1);
     }
 
-    .site-brand:hover, .site-brand:focus-visible,
-    .site-nav a:hover, .site-nav a:focus-visible,
-    .menu-toggle:hover, .menu-toggle:focus-visible {
-      color: var(--header-text);
-      opacity: 0.72;
-    }
-
     .menu-toggle {
       position: relative;
+      z-index: 1;
       display: none;
       place-items: center;
       width: 46px;
@@ -134,36 +153,49 @@
       border: 0;
       background: transparent;
       color: var(--header-text);
-      font: 1.7rem/1 "Roboto", Arial, sans-serif;
+      font-family: "Roboto", Arial, sans-serif;
+      font-size: 1.7rem;
+      line-height: 1;
       text-shadow: 0 2px 10px var(--header-shadow);
       cursor: pointer;
       pointer-events: auto;
       touch-action: manipulation;
+      transition: opacity 180ms ease;
+    }
+
+    .menu-toggle:hover,
+    .menu-toggle:focus-visible {
+      opacity: 0.68;
     }
 
     .audio-toggle {
       position: fixed;
-      top: calc(var(--header-height) + env(safe-area-inset-top) + 14px);
+      top: calc(var(--header-height) + 14px);
       right: var(--header-padding);
       z-index: 10000;
-      min-height: 44px;
       padding: 9px 12px;
-      border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(12,12,12,0.45);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(12, 12, 12, 0.45);
       color: var(--header-text);
-      font: 500 0.875rem/1 "Roboto", Arial, sans-serif;
-      letter-spacing: 0.12em;
+      font-family: "Roboto", Arial, sans-serif;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      line-height: 1;
       text-shadow: 0 2px 10px var(--header-shadow);
       cursor: pointer;
       transition: opacity 180ms ease, background 180ms ease;
     }
 
-    .audio-toggle:hover, .audio-toggle:focus-visible {
+    .audio-toggle:hover,
+    .audio-toggle:focus-visible {
       opacity: 0.72;
-      background: rgba(12,12,12,0.66);
+      background: rgba(12, 12, 12, 0.66);
     }
 
-    .audio-toggle.is-muted { opacity: 0.58; }
+    .audio-toggle.is-muted {
+      opacity: 0.58;
+    }
 
     .sr-only {
       position: absolute;
@@ -172,72 +204,76 @@
       padding: 0;
       margin: -1px;
       overflow: hidden;
-      clip: rect(0,0,0,0);
+      clip: rect(0, 0, 0, 0);
       white-space: nowrap;
       border: 0;
     }
 
-    #joyLeft, #joyRight {
-      position: fixed;
-      bottom: max(20px, env(safe-area-inset-bottom));
-      width: min(160px, 40vw);
-      height: min(160px, 40vw);
+    /* Zona joystick */
+    #joyLeft,
+    #joyRight {
+      position: absolute;
+      bottom: 20px;
+      width: 160px;
+      height: 160px;
       touch-action: none;
       display: none;
       z-index: 9999;
     }
 
-    #joyLeft { left: max(12px, env(safe-area-inset-left)); }
-    #joyRight { right: max(12px, env(safe-area-inset-right)); }
+    #joyLeft {
+      left: 20px;
+    }
+
+    #joyRight {
+      right: 20px;
+    }
 
     #magicFrame {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 9998;
+      z-index: 9999;
       background: transparent;
-      box-shadow: inset 0 0 8vmin rgba(178,178,178,0.8),
-                  inset 0 0 14vmin rgba(178,178,178,0.6),
-                  inset 0 0 20vmin rgba(178,178,178,0.35),
-                  inset 0 0 26vmin rgba(178,178,178,0.15);
+      box-shadow:
+        inset 0 0 8vmin rgba(178,178,178,0.8),
+        inset 0 0 14vmin rgba(178,178,178,0.6),
+        inset 0 0 20vmin rgba(178,178,178,0.35),
+        inset 0 0 26vmin rgba(178,178,178,0.15);
       filter: blur(2px);
     }
 
-    #sceneStatus {
-      position: fixed;
-      bottom: max(24px, env(safe-area-inset-bottom));
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10000;
-      width: max-content;
-      max-width: 80vw;
-      box-sizing: border-box;
-      margin: 0;
-      padding: 12px 16px;
-      color: #fff;
-      background: rgba(12,12,12,0.8);
-      border-radius: 8px;
-      font-size: 0.875rem;
-      text-align: center;
-      pointer-events: none;
+    .a-enter-vr-button {
+      display: none !important;
     }
-
-    #sceneStatus[hidden] { display: none; }
-    .a-enter-vr-button { display: none !important; }
 
     @media (max-width: 767px), (max-height: 500px) and (orientation: landscape) {
       :root {
         --header-height: 72px;
         --header-padding: max(18px, env(safe-area-inset-left));
       }
+
       .site-header {
         gap: 16px;
         padding-right: max(18px, env(safe-area-inset-right));
         padding-left: max(18px, env(safe-area-inset-left));
-        background: linear-gradient(180deg, rgba(12,12,12,0.58), rgba(12,12,12,0.2) 72%, transparent);
+        background: linear-gradient(
+          180deg,
+          rgba(12, 12, 12, 0.58) 0%,
+          rgba(12, 12, 12, 0.2) 72%,
+          rgba(12, 12, 12, 0) 100%
+          );
       }
-      .site-brand { font-size: clamp(1.625rem, 7vw, 1.85rem); }
-      .menu-toggle { display: grid; flex: 0 0 auto; }
+
+      .site-brand {
+        font-size: clamp(1.625rem, 7vw, 1.85rem);
+      }
+
+      .menu-toggle {
+        display: grid;
+        flex: 0 0 auto;
+      }
+
       .site-nav {
         position: fixed;
         top: calc(var(--header-height) + env(safe-area-inset-top));
@@ -248,40 +284,66 @@
         gap: 0;
         width: min(320px, 84vw);
         max-height: calc(100dvh - var(--header-height) - env(safe-area-inset-top));
-        box-sizing: border-box;
         margin: 0;
         padding: 10px 20px 18px;
         overflow-y: auto;
-        background: linear-gradient(135deg, rgba(12,12,12,0.96), rgba(25,25,24,0.91));
-        border-left: 1px solid rgba(255,255,255,0.18);
-        box-shadow: -18px 18px 36px rgba(0,0,0,0.2);
+        background: linear-gradient(
+          135deg,
+          rgba(12, 12, 12, 0.96),
+          rgba(25, 25, 24, 0.91)
+          );
+        border-left: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: -18px 18px 36px rgba(0, 0, 0, 0.2);
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
         transform: translateX(18px);
-        transition: opacity 170ms ease, transform 170ms ease, visibility 170ms step-end;
+        transition:
+          opacity 170ms ease,
+          transform 170ms ease,
+          visibility 170ms step-end;
       }
+
       .site-nav.is-open {
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
         transform: translateX(0);
-        transition: opacity 170ms ease, transform 170ms ease, visibility 0ms;
+        transition:
+          opacity 170ms ease,
+          transform 170ms ease,
+          visibility 0ms;
       }
+
       .site-nav a {
         display: flex;
         align-items: center;
         min-height: 52px;
         padding: 0;
+        color: var(--header-text);
         font-size: 0.92rem;
+        font-weight: 500;
+        letter-spacing: 0.25em;
         text-shadow: none;
       }
-      .site-nav a::after { right: auto; bottom: 7px; width: 32px; }
+
+      .site-nav a::after {
+        right: auto;
+        bottom: 7px;
+        left: 0;
+        width: 32px;
+      }
+
+      .site-nav a:hover,
+      .site-nav a:focus-visible {
+        opacity: 0.7;
+      }
+
     }
   </style>
 </head>
 
-<body>
+<body style="margin:0; overflow:hidden;">
   <header class="site-header" id="siteHeader">
     <a class="site-brand" href="index.html" aria-label="Chispero, ir a Inicio">CHISPERO</a>
     <button class="menu-toggle" id="menuToggle" type="button"
@@ -300,17 +362,17 @@
   <audio id="backgroundAudio" loop autoplay preload="auto">
     <source src="assets/chispero.mp3" type="audio/mpeg">
   </audio>
-  <button class="audio-toggle is-muted" id="audioToggle" type="button"
-          aria-pressed="false" aria-label="Activar audio">SONIDO: DESACTIVADO</button>
+  <button class="audio-toggle" id="audioToggle" type="button"
+          aria-pressed="false" aria-label="Silenciar audio">SONIDO: ACTIVADO</button>
 
   <div id="joyLeft" aria-hidden="true"></div>
   <div id="joyRight" aria-hidden="true"></div>
   <div id="magicFrame" aria-hidden="true"></div>
-  <p id="sceneStatus" role="status">Cargando recorrido…</p>
   <noscript>Activa JavaScript para recorrer este espacio.</noscript>
 
   <a-scene id="escenaProyectos"
            vr-mode-ui="enabled: false"
+           device-orientation-permission-ui="enabled: false"
            background="color: #B2B2B2"
            renderer="antialias: true; colorManagement: true; physicallyCorrectLights: true"
            shadow="type: pcfsoft">
@@ -343,7 +405,7 @@
                 animation-mixer="clip: walk; loop: repeat; timeScale: 0"></a-entity>
       <a-entity id="cameraPivot" position="0 1.5 0">
         <a-entity id="cameraYaw"
-                  look-controls="pointerLockEnabled: false; touchEnabled: false; magicWindowTrackingEnabled: false">
+                  look-controls="pointerLockEnabled: false">
           <a-entity id="cameraBoom" position="0 1 4">
             <a-entity id="gameCamera" camera="active: true"></a-entity>
           </a-entity>
@@ -361,7 +423,6 @@
     const siteHeader = document.getElementById('siteHeader');
     const backgroundAudio = document.getElementById('backgroundAudio');
     const audioToggle = document.getElementById('audioToggle');
-    const sceneStatus = document.getElementById('sceneStatus');
     const compactHeaderQuery = window.matchMedia(
       '(max-width: 767px), (max-height: 500px) and (orientation: landscape)'
     );
@@ -399,32 +460,31 @@
       compactHeaderQuery.addListener(onHeaderChange);
     }
 
-    // Refleja si el audio está sonando; el navegador puede bloquear el autoplay.
-    let wantsAudio = true;
     function updateAudioToggle() {
-      const isPlaying = !backgroundAudio.muted && !backgroundAudio.paused;
-      audioToggle.classList.toggle('is-muted', !isPlaying);
-      audioToggle.textContent = isPlaying ? 'SONIDO: ACTIVADO' : 'SONIDO: DESACTIVADO';
-      audioToggle.setAttribute('aria-pressed', String(isPlaying));
-      audioToggle.setAttribute('aria-label', isPlaying ? 'Silenciar audio' : 'Activar audio');
+      const muted = backgroundAudio.muted;
+      audioToggle.classList.toggle('is-muted', muted);
+      audioToggle.textContent = muted ? 'SONIDO: DESACTIVADO' : 'SONIDO: ACTIVADO';
+      audioToggle.setAttribute('aria-pressed', String(muted));
+      audioToggle.setAttribute('aria-label', muted ? 'Activar audio' : 'Silenciar audio');
     }
-    function playBackgroundAudio(event) {
-      if (!wantsAudio || event?.target === audioToggle) return;
-      backgroundAudio.play().catch(() => {});
+
+    function playBackgroundAudio() {
+      if (backgroundAudio.paused && !backgroundAudio.muted) {
+        backgroundAudio.play().catch(() => {});
+      }
     }
+
     audioToggle.addEventListener('click', () => {
-      wantsAudio = backgroundAudio.muted || backgroundAudio.paused;
-      backgroundAudio.muted = !wantsAudio;
-      if (wantsAudio) backgroundAudio.play().catch(() => {});
+      backgroundAudio.muted = !backgroundAudio.muted;
       updateAudioToggle();
+      playBackgroundAudio();
     });
-    ['play', 'pause', 'volumechange', 'error'].forEach(event => {
-      backgroundAudio.addEventListener(event, updateAudioToggle);
-    });
-    window.addEventListener('pointerdown', playBackgroundAudio, true);
-    window.addEventListener('keydown', playBackgroundAudio, true);
-    playBackgroundAudio();
+    backgroundAudio.addEventListener('volumechange', updateAudioToggle);
+    for (const gesture of ['touchstart', 'touchend', 'pointerdown', 'click', 'keydown']) {
+      window.addEventListener(gesture, playBackgroundAudio, true);
+    }
     updateAudioToggle();
+    playBackgroundAudio();
 
     const scene = document.getElementById('escenaProyectos');
 
@@ -437,8 +497,7 @@
       const navMeshEl = document.getElementById('navmesh-proyectos');
 
       const speed = 4;
-      const maxStepUp = 0.45;
-      const maxStepDown = 1;
+      const rayHeight = 5;
       const keys = new Set();
       const nippleVector = new THREE.Vector2();
       const lookInput = new THREE.Vector2();
@@ -457,7 +516,6 @@
       let navigationReady = false;
       let moving = false;
       let lastTime = performance.now();
-      let assetFailed = false;
 
       function setWalking(walking) {
         if (moving === walking) return;
@@ -478,17 +536,25 @@
         if (event.ctrlKey || event.metaKey || event.altKey ||
             event.target?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
         const key = event.key.toLowerCase();
-        if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(key)) {
+        if (key === 'f') {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          return;
+        }
+        if (['w', 'a', 's', 'd'].includes(key)) {
           event.preventDefault();
           keys.add(key);
         }
-      });
+      }, true);
       window.addEventListener('keyup', event => keys.delete(event.key.toLowerCase()));
       window.addEventListener('blur', resetInput);
       document.addEventListener('visibilitychange', resetInput);
 
-      const isTouch = navigator.maxTouchPoints > 0 || window.matchMedia('(pointer: coarse)').matches;
-      if (isTouch && typeof nipplejs !== 'undefined') {
+      const mobilePlatform = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        navigator.userAgentData?.platform === 'Android' || navigator.userAgentData?.mobile === true;
+      // Safari en iPad puede identificarse como Mac cuando pide la versión de escritorio.
+      const isDesktopModeIPad = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+      if ((mobilePlatform || isDesktopModeIPad) && typeof nipplejs !== 'undefined') {
         function createJoystick(zoneId, vector) {
           const zone = document.getElementById(zoneId);
           zone.style.display = 'block';
@@ -497,7 +563,7 @@
             mode: 'static',
             position: { left: '50%', top: '50%' },
             color: 'white',
-            size: Math.min(120, zone.clientWidth - 16)
+            size: 120
           });
           joystick.on('move', (event, data) => {
             if (data?.vector) vector.set(data.vector.x, data.vector.y);
@@ -522,7 +588,7 @@
         // Coloca los pies sobre el navmesh en las coordenadas X/Z del rig.
         const bounds = new THREE.Box3().setFromObject(navMesh);
         if (bounds.isEmpty()) {
-          sceneStatus.textContent = 'No se pudo preparar el recorrido. Intenta recargar.';
+          console.warn('La malla navmeshp.glb está vacía.');
           return;
         }
         origin.copy(rig.object3D.position);
@@ -532,12 +598,10 @@
         const hit = raycaster.intersectObject(navMesh, true)[0];
         navigationReady = Boolean(hit);
         if (!hit) {
-          sceneStatus.textContent = 'El recorrido no tiene un punto de entrada disponible.';
           console.warn('Mueve la posición inicial del #rig a un punto dentro de navmeshp.glb.');
           return;
         }
         rig.object3D.position.y = hit.point.y;
-        sceneStatus.hidden = !assetFailed;
       }
 
       navMeshEl.addEventListener('model-loaded', prepareNavMesh);
@@ -546,9 +610,6 @@
 
       scene.querySelectorAll('[gltf-model]').forEach(entity => {
         entity.addEventListener('model-error', () => {
-          assetFailed = true;
-          sceneStatus.hidden = false;
-          sceneStatus.textContent = 'No se pudo cargar parte del recorrido. Intenta recargar.';
           if (entity === navMeshEl) navigationReady = false;
           console.warn('No se pudo cargar el modelo:', entity.getAttribute('gltf-model'));
         });
@@ -560,8 +621,8 @@
         candidate.x += dx;
         candidate.z += dz;
         origin.copy(candidate);
-        origin.y += maxStepUp;
-        raycaster.far = maxStepUp + maxStepDown;
+        origin.y += rayHeight;
+        raycaster.far = Infinity;
         raycaster.set(origin, down);
         const hit = raycaster.intersectObject(navMesh, true)[0];
         if (!hit) return false;
@@ -588,17 +649,17 @@
           look.yawObject.rotation.y -= lookInput.x * 1.5 * delta;
           const maxPitch = Math.PI / 2 - 0.1;
           look.pitchObject.rotation.x = THREE.MathUtils.clamp(
-            look.pitchObject.rotation.x + lookInput.y * 1.5 * delta,
+            look.pitchObject.rotation.x - lookInput.y * 1.5 * delta,
             -maxPitch, maxPitch
           );
         }
 
         input.set(0, 0);
         if (!menuOpen) {
-          if (keys.has('w') || keys.has('arrowup')) input.y += 1;
-          if (keys.has('s') || keys.has('arrowdown')) input.y -= 1;
-          if (keys.has('a') || keys.has('arrowleft')) input.x -= 1;
-          if (keys.has('d') || keys.has('arrowright')) input.x += 1;
+          if (keys.has('w')) input.y += 1;
+          if (keys.has('s')) input.y -= 1;
+          if (keys.has('a')) input.x -= 1;
+          if (keys.has('d')) input.x += 1;
           input.x += nippleVector.x;
           input.y += nippleVector.y;
         }
@@ -615,7 +676,7 @@
 
           const distance = speed * delta;
           // Pasos cortos para respetar los bordes y huecos de la malla caminable.
-          const subSteps = Math.max(8, Math.ceil(distance / 0.025));
+          const subSteps = 8;
           const dx = moveVector.x * distance / subSteps;
           const dz = moveVector.z * distance / subSteps;
           for (let step = 0; step < subSteps; step++) {
@@ -634,7 +695,7 @@
           const targetRotation = Math.atan2(displacement.x, displacement.z) + Math.PI;
           const difference = targetRotation - player.object3D.rotation.y;
           const shortestAngle = Math.atan2(Math.sin(difference), Math.cos(difference));
-          player.object3D.rotation.y += shortestAngle * (1 - Math.exp(-10 * delta));
+          player.object3D.rotation.y += shortestAngle * 0.15;
         }
         requestAnimationFrame(tick);
       }
