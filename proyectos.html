@@ -1,1012 +1,652 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CHISPERO: Proyectos</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>CHISPERO: Proyectos</title>
+  <meta name="description" content="Recorre el espacio de proyectos de Chispero Estudio Creativo.">
   <link rel="icon" type="image/png" href="assets/iconpag.png">
-<meta name="facebook-domain-verification" content="gfh4qw4wnhy99uwo0i1xo8lrn4e9h9" />
+  <meta name="facebook-domain-verification" content="gfh4qw4wnhy99uwo0i1xo8lrn4e9h9">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.5.2/dist/aframe-extras.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/nipplejs/0.10.1/nipplejs.min.js"></script>
 
-<script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.5.2/dist/aframe-extras.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/nipplejs/0.10.1/nipplejs.min.js"></script>
+  <style>
+    @font-face {
+      font-family: "Jingleberry";
+      src: url("assets/Jingleberry.otf") format("opentype");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
 
-<style>
-@font-face {
-font-family: "Jingleberry";
-src: url("assets/Jingleberry.otf") format("opentype");
-font-weight: normal;
-font-style: normal;
-font-display: swap;
-}
+    :root {
+      --header-height: 92px;
+      --header-padding: clamp(24px, 4vw, 72px);
+      --header-text: #f6f5ef;
+      --header-shadow: rgba(0, 0, 0, 0.52);
+    }
 
-:root {
---header-height: 92px;
---header-padding: clamp(24px, 4vw, 72px);
---header-text: #f6f5ef;
---header-shadow: rgba(0, 0, 0, 0.52);
-}
+    html, body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      font-family: "Roboto", Arial, sans-serif;
+    }
 
-html,
-body {
-height: 100%;
-margin: 0;
-font-family: "Roboto", Arial, sans-serif;
-}
+    .site-header {
+      position: fixed;
+      top: 0;
+      right: 0;
+      left: 0;
+      z-index: 10001;
+      height: calc(var(--header-height) + env(safe-area-inset-top));
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      padding: env(safe-area-inset-top) var(--header-padding) 0;
+      background: linear-gradient(180deg, rgba(12,12,12,0.5), rgba(12,12,12,0.26) 48%, transparent);
+      pointer-events: none;
+    }
 
-#lucyPopup {
-position: absolute;
-top: 18%;
-left: 50%;
-transform: translateX(-50%);
-min-width: 220px;
-max-width: 60%;
-padding: 12px 16px;
-background: rgba(10,10,10,0.85);
-color: #fff;
-font-family: "Roboto", Arial, sans-serif;
-font-size: 14px;
-border-radius: 8px;
-text-align: center;
-z-index: 10000;
-display: none;
-pointer-events: none;
-}
+    .site-brand {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--header-text);
+      font-family: "Jingleberry", sans-serif;
+      font-size: clamp(1.75rem, 2.7vw, 2.5rem);
+      font-weight: normal;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      text-shadow: 0 2px 12px var(--header-shadow), 0 1px 1px rgba(0,0,0,0.8);
+      white-space: nowrap;
+      pointer-events: auto;
+      transition: opacity 180ms ease;
+    }
 
-#lucyPopup.show {
-display: block;
-animation: popupIn 180ms ease;
-}
+    .site-nav {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(24px, 3vw, 52px);
+      margin-left: auto;
+      pointer-events: auto;
+    }
 
-@keyframes popupIn {
-from {
-transform: translateX(-50%) translateY(-6px);
-opacity: 0;
-}
+    .site-nav a {
+      position: relative;
+      padding: 10px 0;
+      color: var(--header-text);
+      font-size: clamp(0.78rem, 1.05vw, 0.95rem);
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      line-height: 1;
+      text-decoration: none;
+      text-shadow: 0 2px 10px var(--header-shadow);
+      white-space: nowrap;
+      transition: opacity 180ms ease;
+    }
 
-to {
-transform: translateX(-50%) translateY(0);
-opacity: 1;
-}
-}
+    .site-nav a::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 4px;
+      left: 0;
+      height: 1px;
+      background: currentColor;
+      opacity: 0;
+      transform: scaleX(0.55);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
 
-/* Header */
-.site-header {
-position: fixed;
-top: 0;
-right: 0;
-left: 0;
-z-index: 10001;
-height: var(--header-height);
-box-sizing: border-box;
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 32px;
-padding:
-env(safe-area-inset-top)
-var(--header-padding)
-0;
-background: linear-gradient(
-180deg,
-rgba(12, 12, 12, 0.5) 0%,
-rgba(12, 12, 12, 0.26) 48%,
-rgba(12, 12, 12, 0) 100%
-);
-pointer-events: none;
-}
+    .site-nav a:hover::after,
+    .site-nav a:focus-visible::after,
+    .site-nav a[aria-current="page"]::after {
+      opacity: 1;
+      transform: scaleX(1);
+    }
 
-.site-brand {
-position: relative;
-z-index: 1;
-display: inline-flex;
-align-items: center;
-min-height: 44px;
-color: var(--header-text);
-font-family: "Jingleberry", sans-serif;
-font-size: clamp(1.75rem, 2.7vw, 2.5rem);
-font-weight: normal;
-line-height: 1;
-letter-spacing: 0.04em;
-text-decoration: none;
-text-shadow:
-0 2px 12px var(--header-shadow),
-0 1px 1px rgba(0, 0, 0, 0.8);
-white-space: nowrap;
-pointer-events: auto;
-transition: opacity 180ms ease;
-}
+    .site-brand:hover, .site-brand:focus-visible,
+    .site-nav a:hover, .site-nav a:focus-visible,
+    .menu-toggle:hover, .menu-toggle:focus-visible {
+      color: var(--header-text);
+      opacity: 0.72;
+    }
 
-.site-brand:hover,
-.site-brand:focus-visible {
-color: var(--header-text);
-opacity: 0.72;
-}
+    .menu-toggle {
+      position: relative;
+      display: none;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--header-text);
+      font: 1.7rem/1 "Roboto", Arial, sans-serif;
+      text-shadow: 0 2px 10px var(--header-shadow);
+      cursor: pointer;
+      pointer-events: auto;
+      touch-action: manipulation;
+    }
 
-.site-nav {
-position: relative;
-z-index: 1;
-display: flex;
-align-items: center;
-justify-content: flex-end;
-gap: clamp(24px, 3vw, 52px);
-margin-left: auto;
-pointer-events: auto;
-}
+    .audio-toggle {
+      position: fixed;
+      top: calc(var(--header-height) + env(safe-area-inset-top) + 14px);
+      right: var(--header-padding);
+      z-index: 10000;
+      min-height: 44px;
+      padding: 9px 12px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(12,12,12,0.45);
+      color: var(--header-text);
+      font: 500 0.875rem/1 "Roboto", Arial, sans-serif;
+      letter-spacing: 0.12em;
+      text-shadow: 0 2px 10px var(--header-shadow);
+      cursor: pointer;
+      transition: opacity 180ms ease, background 180ms ease;
+    }
 
-.site-nav a {
-position: relative;
-padding: 10px 0;
-color: var(--header-text);
-font-family: "Roboto", Arial, sans-serif;
-font-size: clamp(0.78rem, 1.05vw, 0.95rem);
-font-weight: 500;
-letter-spacing: 0.25em;
-line-height: 1;
-text-decoration: none;
-text-shadow: 0 2px 10px var(--header-shadow);
-white-space: nowrap;
-transition: opacity 180ms ease;
-}
+    .audio-toggle:hover, .audio-toggle:focus-visible {
+      opacity: 0.72;
+      background: rgba(12,12,12,0.66);
+    }
 
-.site-nav a::after {
-content: "";
-position: absolute;
-right: 0;
-bottom: 4px;
-left: 0;
-height: 1px;
-background: currentColor;
-opacity: 0;
-transform: scaleX(0.55);
-transition: opacity 180ms ease, transform 180ms ease;
-}
+    .audio-toggle.is-muted { opacity: 0.58; }
 
-.site-nav a:hover,
-.site-nav a:focus-visible {
-color: var(--header-text);
-opacity: 0.68;
-}
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
 
-.site-nav a:hover::after,
-.site-nav a:focus-visible::after {
-opacity: 1;
-transform: scaleX(1);
-}
+    #joyLeft, #joyRight {
+      position: fixed;
+      bottom: max(20px, env(safe-area-inset-bottom));
+      width: min(160px, 40vw);
+      height: min(160px, 40vw);
+      touch-action: none;
+      display: none;
+      z-index: 9999;
+    }
 
-.menu-toggle {
-position: relative;
-z-index: 1;
-display: none;
-place-items: center;
-width: 46px;
-height: 46px;
-padding: 0;
-border: 0;
-background: transparent;
-color: var(--header-text);
-font-family: "Roboto", Arial, sans-serif;
-font-size: 1.7rem;
-line-height: 1;
-text-shadow: 0 2px 10px var(--header-shadow);
-cursor: pointer;
-pointer-events: auto;
-touch-action: manipulation;
-transition: opacity 180ms ease;
-}
+    #joyLeft { left: max(12px, env(safe-area-inset-left)); }
+    #joyRight { right: max(12px, env(safe-area-inset-right)); }
 
-.menu-toggle:hover,
-.menu-toggle:focus-visible {
-opacity: 0.68;
-}
+    #magicFrame {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9998;
+      background: transparent;
+      box-shadow: inset 0 0 8vmin rgba(178,178,178,0.8),
+                  inset 0 0 14vmin rgba(178,178,178,0.6),
+                  inset 0 0 20vmin rgba(178,178,178,0.35),
+                  inset 0 0 26vmin rgba(178,178,178,0.15);
+      filter: blur(2px);
+    }
 
-.audio-toggle {
-position: fixed;
-top: calc(var(--header-height) + 14px);
-right: var(--header-padding);
-z-index: 10000;
-padding: 9px 12px;
-border: 1px solid rgba(255, 255, 255, 0.18);
-background: rgba(12, 12, 12, 0.45);
-color: var(--header-text);
-font-family: "Roboto", Arial, sans-serif;
-font-size: 0.68rem;
-font-weight: 500;
-letter-spacing: 0.16em;
-line-height: 1;
-text-shadow: 0 2px 10px var(--header-shadow);
-cursor: pointer;
-transition: opacity 180ms ease, background 180ms ease;
-}
+    #sceneStatus {
+      position: fixed;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10000;
+      width: max-content;
+      max-width: 80vw;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 12px 16px;
+      color: #fff;
+      background: rgba(12,12,12,0.8);
+      border-radius: 8px;
+      font-size: 0.875rem;
+      text-align: center;
+      pointer-events: none;
+    }
 
-.audio-toggle:hover,
-.audio-toggle:focus-visible {
-opacity: 0.72;
-background: rgba(12, 12, 12, 0.66);
-}
+    #sceneStatus[hidden] { display: none; }
+    .a-enter-vr-button { display: none !important; }
 
-.audio-toggle.is-muted {
-opacity: 0.58;
-}
-
-.sr-only {
-position: absolute;
-width: 1px;
-height: 1px;
-padding: 0;
-margin: -1px;
-overflow: hidden;
-clip: rect(0, 0, 0, 0);
-white-space: nowrap;
-border: 0;
-}
-
-/* Zona joystick */
-#joyLeft,
-#joyRight {
-position: absolute;
-bottom: 20px;
-width: 160px;
-height: 160px;
-touch-action: none;
-display: none;
-z-index: 9999;
-}
-
-#joyLeft {
-left: 20px;
-}
-
-#joyRight {
-right: 20px;
-}
-
-#magicFrame {
-position: fixed;
-inset: 0;
-pointer-events: none;
-z-index: 9999;
-background: transparent;
-box-shadow:
-inset 0 0 8vmin rgba(178,178,178,0.8),
-inset 0 0 14vmin rgba(178,178,178,0.6),
-inset 0 0 20vmin rgba(178,178,178,0.35),
-inset 0 0 26vmin rgba(178,178,178,0.15);
-filter: blur(2px);
-}
-
-.a-enter-vr-button {
-display: none !important;
-}
-
-@media (max-width: 767px), (max-height: 500px) and (orientation: landscape) {
-:root {
---header-height: 72px;
---header-padding: max(18px, env(safe-area-inset-left));
-}
-
-.site-header {
-gap: 16px;
-padding-right: max(18px, env(safe-area-inset-right));
-padding-left: max(18px, env(safe-area-inset-left));
-background: linear-gradient(
-180deg,
-rgba(12, 12, 12, 0.58) 0%,
-rgba(12, 12, 12, 0.2) 72%,
-rgba(12, 12, 12, 0) 100%
-);
-}
-
-.site-brand {
-font-size: clamp(1.625rem, 7vw, 1.85rem);
-}
-
-.menu-toggle {
-display: grid;
-flex: 0 0 auto;
-}
-
-.site-nav {
-position: fixed;
-top: calc(var(--header-height) + env(safe-area-inset-top));
-right: 0;
-display: grid;
-grid-template-columns: 1fr;
-align-items: stretch;
-gap: 0;
-width: min(320px, 84vw);
-max-height: calc(100dvh - var(--header-height) - env(safe-area-inset-top));
-margin: 0;
-padding: 10px 20px 18px;
-overflow-y: auto;
-background: linear-gradient(
-135deg,
-rgba(12, 12, 12, 0.96),
-rgba(25, 25, 24, 0.91)
-);
-border-left: 1px solid rgba(255, 255, 255, 0.18);
-box-shadow: -18px 18px 36px rgba(0, 0, 0, 0.2);
-opacity: 0;
-visibility: hidden;
-pointer-events: none;
-transform: translateX(18px);
-transition:
-opacity 170ms ease,
-transform 170ms ease,
-visibility 170ms step-end;
-}
-
-.site-nav.is-open {
-opacity: 1;
-visibility: visible;
-pointer-events: auto;
-transform: translateX(0);
-transition:
-opacity 170ms ease,
-transform 170ms ease,
-visibility 0ms;
-}
-
-.site-nav a {
-display: flex;
-align-items: center;
-min-height: 52px;
-padding: 0;
-color: var(--header-text);
-font-size: 0.92rem;
-font-weight: 500;
-letter-spacing: 0.25em;
-text-shadow: none;
-}
-
-.site-nav a::after {
-right: auto;
-bottom: 7px;
-left: 0;
-width: 32px;
-}
-
-.site-nav a:hover,
-.site-nav a:focus-visible {
-opacity: 0.7;
-}
-}
-</style>
+    @media (max-width: 767px), (max-height: 500px) and (orientation: landscape) {
+      :root {
+        --header-height: 72px;
+        --header-padding: max(18px, env(safe-area-inset-left));
+      }
+      .site-header {
+        gap: 16px;
+        padding-right: max(18px, env(safe-area-inset-right));
+        padding-left: max(18px, env(safe-area-inset-left));
+        background: linear-gradient(180deg, rgba(12,12,12,0.58), rgba(12,12,12,0.2) 72%, transparent);
+      }
+      .site-brand { font-size: clamp(1.625rem, 7vw, 1.85rem); }
+      .menu-toggle { display: grid; flex: 0 0 auto; }
+      .site-nav {
+        position: fixed;
+        top: calc(var(--header-height) + env(safe-area-inset-top));
+        right: 0;
+        display: grid;
+        grid-template-columns: 1fr;
+        align-items: stretch;
+        gap: 0;
+        width: min(320px, 84vw);
+        max-height: calc(100dvh - var(--header-height) - env(safe-area-inset-top));
+        box-sizing: border-box;
+        margin: 0;
+        padding: 10px 20px 18px;
+        overflow-y: auto;
+        background: linear-gradient(135deg, rgba(12,12,12,0.96), rgba(25,25,24,0.91));
+        border-left: 1px solid rgba(255,255,255,0.18);
+        box-shadow: -18px 18px 36px rgba(0,0,0,0.2);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateX(18px);
+        transition: opacity 170ms ease, transform 170ms ease, visibility 170ms step-end;
+      }
+      .site-nav.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateX(0);
+        transition: opacity 170ms ease, transform 170ms ease, visibility 0ms;
+      }
+      .site-nav a {
+        display: flex;
+        align-items: center;
+        min-height: 52px;
+        padding: 0;
+        font-size: 0.92rem;
+        text-shadow: none;
+      }
+      .site-nav a::after { right: auto; bottom: 7px; width: 32px; }
+    }
+  </style>
 </head>
 
-<body style="margin:0; overflow:hidden;">
-<header class="site-header" id="siteHeader">
-<a class="site-brand" href="#inicio" aria-label="Chispero, ir a Inicio">CHISPERO</a>
-
-<button
-class="menu-toggle"
-id="menuToggle"
-type="button"
-aria-expanded="false"
-aria-controls="siteMenu"
-aria-label="Abrir menú">
-<span id="menuToggleIcon" aria-hidden="true">☰</span>
-<span class="sr-only">Menú de navegación</span>
-</button>
-
-<nav class="site-nav" id="siteMenu" aria-label="Navegación principal">
-<a href="#proyectos">PROYECTOS</a>
-<a href="#nosotros">NOSOTROS</a>
-<a href="#servicios">SERVICIOS</a>
-<a href="#contacto">CONTACTO</a>
-</nav>
-</header>
-
-<audio id="backgroundAudio" loop autoplay preload="auto">
-<source src="assets/chispero.mp3" type="audio/mpeg">
-</audio>
-
-<button
-class="audio-toggle"
-id="audioToggle"
-type="button"
-aria-pressed="false"
-aria-label="Silenciar audio">
-SONIDO: ACTIVADO
-</button>
-
-<!--Zona para joystick-->
-<div id="joyLeft"></div>
-<div id="joyRight"></div>
-
-<a-scene
-id="inicio"
-vr-mode-ui="enabled: false"
-background="color: #B2B2B2"
-renderer="antialias: true; colorManagement: true; physicallyCorrectLights: true"
-shadow="type: pcfsoft">
-
-<!-- Assets -->
-<a-assets>
-<a-asset-item id="tronco" src="assets/tronco.glb"></a-asset-item>
-<a-asset-item id="ramas" src="assets/ramas.glb"></a-asset-item>
-<a-asset-item id="hongos" src="assets/hongos.glb"></a-asset-item>
-<a-asset-item id="tlacuache" src="assets/tlacuache.glb"></a-asset-item>
-<a-asset-item id="navmesh" src="assets/navmesh.glb"></a-asset-item>
-<a-asset-item id="salida" src="assets/salida.glb"></a-asset-item>
-<a-asset-item id="luciernaga" src="assets/luciernaga.glb"></a-asset-item>
-</a-assets>
-
-<a-entity
-gltf-model="#navmesh"
-nav-mesh
-visible="false">
-</a-entity>
-
-<!-- Modelos -->
-<a-entity gltf-model="#tronco" position="0 0 0"></a-entity>
-<a-entity gltf-model="#ramas" position="0 0 0"></a-entity>
-<a-entity gltf-model="#hongos" position="0 0 0"></a-entity>
-
-<!-- PLANOS / FOTOS -->
-<a-entity id="grupoFotos" position="0 0 0" rotation="0 90 0">
-
-<a-image
-src="assets/foto1.jpg"
-position="-3 3 -5"
-width="1.6"
-height="2"
-rotation="0 90 0">
-</a-image>
-
-<a-image
-src="assets/foto2.jpg"
-position="-2.5 1 -1.6"
-width="1.6"
-height="2"
-rotation="0 90 0">
-</a-image>
-
-<a-image
-src="assets/foto3.jpg"
-position="-3 0.7 1.1"
-width="1.6"
-height="2"
-rotation="0 90 0">
-</a-image>
-
-<a-image
-src="assets/foto4.jpg"
-position="-2.5 3.4 3.8"
-width="1.6"
-height="2"
-rotation="0 90 0">
-</a-image>
-
-<a-image
-src="assets/foto5.jpg"
-position="-3 2.3 8"
-width="1.6"
-height="2"
-rotation="0 90 0">
-</a-image>
-
-<a-image
-src="assets/foto6.jpg"
-position="3 2.5 -4.5"
-width="1.6"
-height="2"
-rotation="0 -90 0">
-</a-image>
-
-<a-image
-src="assets/foto7.jpg"
-position="2.5 1.4 -1.8"
-width="1.6"
-height="2"
-rotation="0 -90 0">
-</a-image>
-
-<a-image
-src="assets/foto8.jpg"
-position="3 3.1 0.8"
-width="1.6"
-height="2"
-rotation="0 -90 0">
-</a-image>
-
-<a-image
-src="assets/foto9.jpg"
-position="3 1.9 3.5"
-width="1.6"
-height="2"
-rotation="0 -90 0">
-</a-image>
-
-<a-image
-src="assets/foto10.jpg"
-position="3 2.9 6"
-width="1.6"
-height="2"
-rotation="0 -90 0">
-</a-image>
-
-</a-entity>
-
-<!-- LUCIERNAGA -->
-<a-entity
-class="luciernaga"
-gltf-model="#luciernaga"
-id="luciernaga1"
-position="2 1 0"
-animation-mixer="clip: *; loop: repeat">
-
-<a-entity
-id="luciernagaTrigger"
-geometry="primitive: box; width: 0.5; height: 2; depth: 1"
-material="opacity: 0; transparent: true"
-position="0 0 0">
-</a-entity>
-
-</a-entity>
-
-<!-- salida -->
-<a-entity gltf-model="#salida" id="salida" position="9 0 1.2">
-
-<a-entity
-id="salidaTrigger"
-geometry="primitive: box; width: 0.5; height: 2; depth: 1"
-material="opacity: 0; transparent: true"
-position="0 1 0">
-</a-entity>
-
-</a-entity>
-
-<!-- RIG -->
-<a-entity id="rig" position="0 0 0">
-
-<!-- TLACUACHE -->
-<a-entity
-id="player"
-gltf-model="#tlacuache"
-animation-mixer="clip: walk; loop: repeat">
-</a-entity>
-
-<!-- CÁMARA -->
-<a-entity id="cameraPivot" position="0 1.5 0">
-<a-entity id="cameraYaw" look-controls="pointerLockEnabled: false">
-<a-entity id="cameraBoom" position="0 1 4">
-<a-entity id="gameCamera" camera></a-entity>
-</a-entity>
-</a-entity>
-</a-entity>
-
-</a-entity>
-
-<div id="magicFrame"></div>
-<div id="lucyPopup"></div>
-
-</a-scene>
-
-<script>
-const menuToggle = document.getElementById('menuToggle');
-const menuToggleIcon = document.getElementById('menuToggleIcon');
-const siteMenu = document.getElementById('siteMenu');
-const siteHeader = document.getElementById('siteHeader');
-const backgroundAudio = document.getElementById('backgroundAudio');
-const audioToggle = document.getElementById('audioToggle');
-const compactHeaderQuery = window.matchMedia(
-'(max-width: 767px), (max-height: 500px) and (orientation: landscape)'
-);
-
-function setSiteMenuState(isOpen) {
-siteMenu.classList.toggle('is-open', isOpen);
-menuToggle.setAttribute('aria-expanded', String(isOpen));
-menuToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
-menuToggleIcon.textContent = isOpen ? '×' : '☰';
-}
-
-function closeSiteMenu() {
-setSiteMenuState(false);
-}
-
-function updateAudioToggle() {
-const isMuted = backgroundAudio.muted;
-
-audioToggle.classList.toggle('is-muted', isMuted);
-audioToggle.textContent = isMuted
-? 'SONIDO: DESACTIVADO'
-: 'SONIDO: ACTIVADO';
-audioToggle.setAttribute('aria-pressed', String(isMuted));
-audioToggle.setAttribute(
-'aria-label',
-isMuted ? 'Activar audio' : 'Silenciar audio'
-);
-}
-
-function playBackgroundAudio() {
-backgroundAudio.play().catch(() => {});
-}
-
-audioToggle.addEventListener('click', () => {
-backgroundAudio.muted = !backgroundAudio.muted;
-updateAudioToggle();
-playBackgroundAudio();
-});
-
-backgroundAudio.addEventListener('volumechange', updateAudioToggle);
-
-window.addEventListener('touchstart', playBackgroundAudio, true);
-window.addEventListener('touchend', playBackgroundAudio, true);
-window.addEventListener('pointerdown', playBackgroundAudio, true);
-window.addEventListener('click', playBackgroundAudio, true);
-window.addEventListener('keydown', playBackgroundAudio, true);
-
-playBackgroundAudio();
-
-menuToggle.addEventListener('click', event => {
-event.stopPropagation();
-setSiteMenuState(!siteMenu.classList.contains('is-open'));
-});
-
-siteMenu.querySelectorAll('a').forEach(link => {
-link.addEventListener('click', closeSiteMenu);
-});
-
-document.addEventListener('keydown', event => {
-if (event.key === 'Escape') {
-closeSiteMenu();
-}
-});
-
-document.addEventListener('click', event => {
-if (
-compactHeaderQuery.matches &&
-siteMenu.classList.contains('is-open') &&
-!siteHeader.contains(event.target)
-) {
-closeSiteMenu();
-}
-});
-
-function handleHeaderBreakpointChange(event) {
-if (!event.matches) {
-closeSiteMenu();
-}
-}
-
-if (compactHeaderQuery.addEventListener) {
-compactHeaderQuery.addEventListener('change', handleHeaderBreakpointChange);
-} else {
-compactHeaderQuery.addListener(handleHeaderBreakpointChange);
-}
-
-window.addEventListener('load', () => {
-const scene = document.querySelector('a-scene');
-
-scene.addEventListener('loaded', () => {
-const rig = document.querySelector('#rig');
-const player = document.querySelector('#player');
-const camera = document.querySelector('#gameCamera');
-const cameraYaw = document.querySelector('#cameraYaw');
-const navMeshEl = document.querySelector('[nav-mesh]');
-const salidaTrigger = document.querySelector('#salidaTrigger');
-const exitDistance = 1.5;
-let alreadyTriggered = false;
-
-// Variables para múltiples luciérnagas (compatibles con clases o ids)
-const luciernagas = document.querySelectorAll('.luciernaga, #luciernaga');
-const lucPopup = document.getElementById('lucyPopup');
-const lucDistance = 1.5;
-const lucState = new Map();
-
-if (!rig || !player || !camera) {
-console.warn('Faltan elementos rig/player/camera');
-return;
-}
-
-const speed = 4;
-const rotationSmooth = 0.15;
-let keys = {};
-let nippleVector = new THREE.Vector2(0, 0);
-let lookInput = new THREE.Vector2(0, 0);
-let lastTime = performance.now();
-let moving = false;
-
-const raycaster = new THREE.Raycaster();
-const downVector = new THREE.Vector3(0, -1, 0);
-
-function angleDifference(a, b) {
-let diff = b - a;
-return Math.atan2(Math.sin(diff), Math.cos(diff));
-}
-
-/* TECLADO */
-window.addEventListener('keydown', e => {
-const key = e.key.toLowerCase();
-
-if (key === 'f') {
-e.preventDefault();
-e.stopImmediatePropagation();
-return;
-}
-
-keys[key] = true;
-}, true);
-
-window.addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
-
-/* JOYSTICKS */
-const isTouch = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-if (isTouch) {
-const leftZone = document.getElementById('joyLeft');
-const rightZone = document.getElementById('joyRight');
-
-leftZone.style.display = 'block';
-rightZone.style.display = 'block';
-
-const moveJoy = nipplejs.create({
-zone: leftZone,
-mode: 'static',
-position: { left: '50%', top: '50%' },
-color: 'white',
-size: 120
-});
-
-moveJoy.on('move', (evt, data) => {
-if (!data || !data.vector) return;
-nippleVector.set(data.vector.x, data.vector.y);
-});
-
-moveJoy.on('end', () => nippleVector.set(0, 0));
-
-const lookJoy = nipplejs.create({
-zone: rightZone,
-mode: 'static',
-position: { left: '50%', top: '50%' },
-color: 'white',
-size: 120
-});
-
-lookJoy.on('move', (evt, data) => {
-if (!data || !data.vector) return;
-lookInput.set(data.vector.x, data.vector.y);
-});
-
-lookJoy.on('end', () => lookInput.set(0, 0));
-}
-
-/* ANIMACIÓN */
-player.addEventListener('model-loaded', () => {
-player.components['animation-mixer']?.pause();
-});
-
-function tick() {
-const now = performance.now();
-const delta = (now - lastTime) / 1000;
-lastTime = now;
-
-const input = new THREE.Vector2(0, 0);
-
-if (keys['w']) input.y -= 1;
-if (keys['s']) input.y += 1;
-if (keys['a']) input.x -= 1;
-if (keys['d']) input.x += 1;
-
-input.x += nippleVector.x;
-input.y -= nippleVector.y;
-
-if (input.length() > 0) {
-input.normalize();
-
-const forward = new THREE.Vector3();
-camera.object3D.getWorldDirection(forward);
-forward.y = 0;
-forward.normalize();
-
-const right = new THREE.Vector3();
-right.crossVectors(forward, new THREE.Vector3(0,1,0)).normalize();
-
-const moveVector = new THREE.Vector3();
-moveVector.addScaledVector(forward, input.y);
-moveVector.addScaledVector(right, -input.x);
-
-const subSteps = 8;
-const cornerFriction = 0.5;
-const totalMove = moveVector.clone().multiplyScalar(speed * delta);
-const stepMove = totalMove.clone().divideScalar(subSteps);
-
-let currentPosition = rig.object3D.position.clone();
-
-for (let i = 0; i < subSteps; i++) {
-let moved = false;
-let testFull = currentPosition.clone().add(stepMove);
-let origin = testFull.clone();
-
-origin.y += 5;
-raycaster.set(origin, downVector);
-
-let intersects = navMeshEl && navMeshEl.object3D
-? raycaster.intersectObject(navMeshEl.object3D, true)
-: [];
-
-if (intersects.length > 0) {
-currentPosition.copy(testFull);
-currentPosition.y = intersects[0].point.y;
-moved = true;
-}
-
-if (!moved) {
-const tryAxis = (axis, amount) => {
-let reduced = amount;
-
-for (let r = 0; r < 3; r++) {
-let test = currentPosition.clone();
-test[axis] += reduced;
-
-let o = test.clone();
-o.y += 5;
-raycaster.set(o, downVector);
-
-let hits = navMeshEl && navMeshEl.object3D
-? raycaster.intersectObject(navMeshEl.object3D, true)
-: [];
-
-if (hits.length > 0) {
-currentPosition[axis] = test[axis];
-currentPosition.y = hits[0].point.y;
-return true;
-}
-
-reduced *= cornerFriction;
-}
-
-return false;
-};
-
-tryAxis("x", stepMove.x);
-tryAxis("z", stepMove.z);
-}
-}
-
-rig.object3D.position.copy(currentPosition);
-
-const moveAngle = Math.atan2(moveVector.x, moveVector.z);
-const targetRotation = moveAngle + Math.PI;
-const currentRotation = player.object3D.rotation.y;
-const diff = angleDifference(currentRotation, targetRotation);
-
-player.object3D.rotation.y += diff * rotationSmooth;
-
-if (!moving) {
-player.components['animation-mixer']?.play();
-moving = true;
-}
-} else {
-if (moving) {
-player.components['animation-mixer']?.pause();
-moving = false;
-}
-}
-
-/* Ajuste altura navmesh */
-if (navMeshEl && navMeshEl.object3D) {
-const origin = rig.object3D.position.clone();
-origin.y += 5;
-
-raycaster.set(origin, downVector);
-
-const intersects = raycaster.intersectObject(navMeshEl.object3D, true);
-
-if (intersects.length > 0) {
-rig.object3D.position.y = intersects[0].point.y;
-}
-}
-
-/* ROTACIÓN CÁMARA */
-const look = cameraYaw.components['look-controls'];
-
-if (look) {
-const rotSpeed = 1.5;
-
-look.yawObject.rotation.y -= lookInput.x * rotSpeed * delta;
-look.pitchObject.rotation.x -= lookInput.y * rotSpeed * delta;
-
-const maxPitch = Math.PI / 2 - 0.1;
-
-look.pitchObject.rotation.x = Math.max(
--maxPitch,
-Math.min(maxPitch, look.pitchObject.rotation.x)
-);
-}
-
-/* ===== DETECCIÓN LUCÉRNAGA ===== */
-luciernagas.forEach(luc => {
-const trigger = luc.querySelector('.luciernagaTrigger, #luciernagaTrigger');
-
-if (!trigger) return;
-
-const playerPos = rig.object3D.position;
-const triggerPos = new THREE.Vector3();
-
-trigger.object3D.getWorldPosition(triggerPos);
-
-const distance = playerPos.distanceTo(triggerPos);
-const wasInside = lucState.get(luc) || false;
-
-if (distance < lucDistance && !wasInside) {
-lucState.set(luc, true);
-
-const obra = luc.dataset.obra || "Obra desconocida";
-const artista = luc.dataset.artista || "Autor desconocido";
-
-lucPopup.innerHTML = `
-<strong>${obra}</strong><br>
-<span style="opacity:0.8">${artista}</span>
-`;
-
-lucPopup.classList.add('show');
-}
-
-if (distance >= lucDistance && wasInside) {
-lucState.set(luc, false);
-lucPopup.classList.remove('show');
-}
-});
-
-/* ===== DETECCIÓN DE SALIDA CON TRIGGER ===== */
-if (salidaTrigger && !alreadyTriggered) {
-const playerPos = rig.object3D.position.clone();
-const triggerPos = new THREE.Vector3();
-
-salidaTrigger.object3D.getWorldPosition(triggerPos);
-
-const distance = playerPos.distanceTo(triggerPos);
-
-if (distance < exitDistance) {
-alreadyTriggered = true;
-
-console.log("Salida activada");
-
-setTimeout(() => {
-window.location.href = "https://youtu.be/8Xo1rKX7Les?si=jWto45dyINOwZaBx";
-}, 300);
-}
-}
-
-requestAnimationFrame(tick);
-}
-
-tick();
-});
-});
-
-const SHEET_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQYwv9BW-cThCjT5Phq7cBDJJFuIZTvA24rpxDlSgbQtlr3Inr4lbHf5pXUB8r6X47GaxQfCLmyIU1X/pub?output=csv";
-
-fetch(SHEET_URL)
-.then(res => res.text())
-.then(csv => {
-const rows = csv.split("\n").slice(1);
-
-rows.forEach(row => {
-const columns = row.split(",");
-
-const id = columns[0]?.trim();
-const obra = columns[1]?.trim();
-const artista = columns[2]?.trim();
-
-const entity = document.getElementById(id);
-
-if (entity) {
-entity.dataset.obra = obra;
-entity.dataset.artista = artista;
-}
-});
-
-console.log("Ficha técnica cargada");
-})
-.catch(err => console.error(err));
-</script>
-
+<body>
+  <header class="site-header" id="siteHeader">
+    <a class="site-brand" href="index.html" aria-label="Chispero, ir a Inicio">CHISPERO</a>
+    <button class="menu-toggle" id="menuToggle" type="button"
+            aria-expanded="false" aria-controls="siteMenu" aria-label="Abrir menú">
+      <span id="menuToggleIcon" aria-hidden="true">☰</span>
+      <span class="sr-only">Menú de navegación</span>
+    </button>
+    <nav class="site-nav" id="siteMenu" aria-label="Navegación principal">
+      <a href="proyectos.html" aria-current="page">PROYECTOS</a>
+      <a href="index.html#nosotros">NOSOTROS</a>
+      <a href="index.html#servicios">SERVICIOS</a>
+      <a href="index.html#contacto">CONTACTO</a>
+    </nav>
+  </header>
+
+  <audio id="backgroundAudio" loop autoplay preload="auto">
+    <source src="assets/chispero.mp3" type="audio/mpeg">
+  </audio>
+  <button class="audio-toggle is-muted" id="audioToggle" type="button"
+          aria-pressed="false" aria-label="Activar audio">SONIDO: DESACTIVADO</button>
+
+  <div id="joyLeft" aria-hidden="true"></div>
+  <div id="joyRight" aria-hidden="true"></div>
+  <div id="magicFrame" aria-hidden="true"></div>
+  <p id="sceneStatus" role="status">Cargando recorrido…</p>
+  <noscript>Activa JavaScript para recorrer este espacio.</noscript>
+
+  <a-scene id="escenaProyectos"
+           vr-mode-ui="enabled: false"
+           background="color: #B2B2B2"
+           renderer="antialias: true; colorManagement: true; physicallyCorrectLights: true"
+           shadow="type: pcfsoft">
+
+    <a-assets timeout="30000">
+      <a-asset-item id="asset-bancos" src="assets/bancos.glb"></a-asset-item>
+      <a-asset-item id="asset-barda" src="assets/barda.glb"></a-asset-item>
+      <a-asset-item id="asset-fuente" src="assets/fuente.glb"></a-asset-item>
+      <a-asset-item id="asset-pasto" src="assets/pasto.glb"></a-asset-item>
+      <a-asset-item id="asset-piso" src="assets/piso.glb"></a-asset-item>
+      <a-asset-item id="asset-tlacuache" src="assets/tlacuache.glb"></a-asset-item>
+      <!-- Archivo NUEVO: la geometría caminable de este escenario. -->
+      <a-asset-item id="asset-navmesh-proyectos" src="assets/navmeshp.glb"></a-asset-item>
+    </a-assets>
+
+    <!-- Cambia visible a true temporalmente para revisar su alineación. -->
+    <a-entity id="navmesh-proyectos" gltf-model="#asset-navmesh-proyectos"
+              nav-mesh visible="false" position="0 0 0"></a-entity>
+
+    <!-- Exporta todos los modelos con el mismo origen y escala desde Blender. -->
+    <a-entity id="bancos" gltf-model="#asset-bancos" position="0 0 0"></a-entity>
+    <a-entity id="barda" gltf-model="#asset-barda" position="0 0 0"></a-entity>
+    <a-entity id="fuente" gltf-model="#asset-fuente" position="0 0 0"></a-entity>
+    <a-entity id="pasto" gltf-model="#asset-pasto" position="0 0 0"></a-entity>
+    <a-entity id="piso" gltf-model="#asset-piso" position="0 0 0"></a-entity>
+
+    <!-- El punto inicial debe quedar dentro del nuevo navmesh. -->
+    <a-entity id="rig" position="0 0 0">
+      <a-entity id="player" gltf-model="#asset-tlacuache"
+                animation-mixer="clip: walk; loop: repeat; timeScale: 0"></a-entity>
+      <a-entity id="cameraPivot" position="0 1.5 0">
+        <a-entity id="cameraYaw"
+                  look-controls="pointerLockEnabled: false; touchEnabled: false; magicWindowTrackingEnabled: false">
+          <a-entity id="cameraBoom" position="0 1 4">
+            <a-entity id="gameCamera" camera="active: true"></a-entity>
+          </a-entity>
+        </a-entity>
+      </a-entity>
+    </a-entity>
+  </a-scene>
+
+  <script>
+    'use strict';
+
+    const menuToggle = document.getElementById('menuToggle');
+    const menuToggleIcon = document.getElementById('menuToggleIcon');
+    const siteMenu = document.getElementById('siteMenu');
+    const siteHeader = document.getElementById('siteHeader');
+    const backgroundAudio = document.getElementById('backgroundAudio');
+    const audioToggle = document.getElementById('audioToggle');
+    const sceneStatus = document.getElementById('sceneStatus');
+    const compactHeaderQuery = window.matchMedia(
+      '(max-width: 767px), (max-height: 500px) and (orientation: landscape)'
+    );
+
+    function setSiteMenuState(isOpen) {
+      siteMenu.classList.toggle('is-open', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+      menuToggleIcon.textContent = isOpen ? '×' : '☰';
+    }
+
+    menuToggle.addEventListener('click', event => {
+      event.stopPropagation();
+      setSiteMenuState(!siteMenu.classList.contains('is-open'));
+    });
+    siteMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => setSiteMenuState(false));
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        const wasOpen = siteMenu.classList.contains('is-open');
+        setSiteMenuState(false);
+        if (wasOpen) menuToggle.focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (compactHeaderQuery.matches && !siteHeader.contains(event.target)) {
+        setSiteMenuState(false);
+      }
+    });
+    const onHeaderChange = event => { if (!event.matches) setSiteMenuState(false); };
+    if (compactHeaderQuery.addEventListener) {
+      compactHeaderQuery.addEventListener('change', onHeaderChange);
+    } else {
+      compactHeaderQuery.addListener(onHeaderChange);
+    }
+
+    // Refleja si el audio está sonando; el navegador puede bloquear el autoplay.
+    let wantsAudio = true;
+    function updateAudioToggle() {
+      const isPlaying = !backgroundAudio.muted && !backgroundAudio.paused;
+      audioToggle.classList.toggle('is-muted', !isPlaying);
+      audioToggle.textContent = isPlaying ? 'SONIDO: ACTIVADO' : 'SONIDO: DESACTIVADO';
+      audioToggle.setAttribute('aria-pressed', String(isPlaying));
+      audioToggle.setAttribute('aria-label', isPlaying ? 'Silenciar audio' : 'Activar audio');
+    }
+    function playBackgroundAudio(event) {
+      if (!wantsAudio || event?.target === audioToggle) return;
+      backgroundAudio.play().catch(() => {});
+    }
+    audioToggle.addEventListener('click', () => {
+      wantsAudio = backgroundAudio.muted || backgroundAudio.paused;
+      backgroundAudio.muted = !wantsAudio;
+      if (wantsAudio) backgroundAudio.play().catch(() => {});
+      updateAudioToggle();
+    });
+    ['play', 'pause', 'volumechange', 'error'].forEach(event => {
+      backgroundAudio.addEventListener(event, updateAudioToggle);
+    });
+    window.addEventListener('pointerdown', playBackgroundAudio, true);
+    window.addEventListener('keydown', playBackgroundAudio, true);
+    playBackgroundAudio();
+    updateAudioToggle();
+
+    const scene = document.getElementById('escenaProyectos');
+
+    function initializeMovement() {
+      const THREE = AFRAME.THREE;
+      const rig = document.getElementById('rig');
+      const player = document.getElementById('player');
+      const camera = document.getElementById('gameCamera');
+      const cameraYaw = document.getElementById('cameraYaw');
+      const navMeshEl = document.getElementById('navmesh-proyectos');
+
+      const speed = 4;
+      const maxStepUp = 0.45;
+      const maxStepDown = 1;
+      const keys = new Set();
+      const nippleVector = new THREE.Vector2();
+      const lookInput = new THREE.Vector2();
+      const input = new THREE.Vector2();
+      const up = new THREE.Vector3(0, 1, 0);
+      const down = new THREE.Vector3(0, -1, 0);
+      const forward = new THREE.Vector3();
+      const right = new THREE.Vector3();
+      const moveVector = new THREE.Vector3();
+      const origin = new THREE.Vector3();
+      const candidate = new THREE.Vector3();
+      const startPosition = new THREE.Vector3();
+      const displacement = new THREE.Vector3();
+      const raycaster = new THREE.Raycaster();
+      let navMesh = null;
+      let navigationReady = false;
+      let moving = false;
+      let lastTime = performance.now();
+      let assetFailed = false;
+
+      function setWalking(walking) {
+        if (moving === walking) return;
+        moving = walking;
+        // No pausa la entidad: solo cambia la velocidad de la animación walk.
+        player.setAttribute('animation-mixer', 'timeScale', walking ? 1 : 0);
+      }
+
+      function resetInput() {
+        keys.clear();
+        nippleVector.set(0, 0);
+        lookInput.set(0, 0);
+        setWalking(false);
+        lastTime = performance.now();
+      }
+
+      window.addEventListener('keydown', event => {
+        if (event.ctrlKey || event.metaKey || event.altKey ||
+            event.target?.closest?.('input, textarea, select, [contenteditable="true"]')) return;
+        const key = event.key.toLowerCase();
+        if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(key)) {
+          event.preventDefault();
+          keys.add(key);
+        }
+      });
+      window.addEventListener('keyup', event => keys.delete(event.key.toLowerCase()));
+      window.addEventListener('blur', resetInput);
+      document.addEventListener('visibilitychange', resetInput);
+
+      const isTouch = navigator.maxTouchPoints > 0 || window.matchMedia('(pointer: coarse)').matches;
+      if (isTouch && typeof nipplejs !== 'undefined') {
+        function createJoystick(zoneId, vector) {
+          const zone = document.getElementById(zoneId);
+          zone.style.display = 'block';
+          const joystick = nipplejs.create({
+            zone,
+            mode: 'static',
+            position: { left: '50%', top: '50%' },
+            color: 'white',
+            size: Math.min(120, zone.clientWidth - 16)
+          });
+          joystick.on('move', (event, data) => {
+            if (data?.vector) vector.set(data.vector.x, data.vector.y);
+          });
+          joystick.on('end', () => vector.set(0, 0));
+        }
+        createJoystick('joyLeft', nippleVector);
+        createJoystick('joyRight', lookInput);
+      }
+
+      function prepareNavMesh() {
+        navMesh = navMeshEl.getObject3D('mesh');
+        if (!navMesh) return;
+        navMesh.updateWorldMatrix(true, true);
+        // El raycast funciona aunque la malla esté oculta.
+        navMesh.traverse(object => {
+          if (!object.isMesh) return;
+          const materials = Array.isArray(object.material) ? object.material : [object.material];
+          materials.forEach(material => { if (material) material.side = THREE.DoubleSide; });
+        });
+
+        // Coloca los pies sobre el navmesh en las coordenadas X/Z del rig.
+        const bounds = new THREE.Box3().setFromObject(navMesh);
+        if (bounds.isEmpty()) {
+          sceneStatus.textContent = 'No se pudo preparar el recorrido. Intenta recargar.';
+          return;
+        }
+        origin.copy(rig.object3D.position);
+        origin.y = bounds.max.y + 1;
+        raycaster.far = bounds.max.y - bounds.min.y + 2;
+        raycaster.set(origin, down);
+        const hit = raycaster.intersectObject(navMesh, true)[0];
+        navigationReady = Boolean(hit);
+        if (!hit) {
+          sceneStatus.textContent = 'El recorrido no tiene un punto de entrada disponible.';
+          console.warn('Mueve la posición inicial del #rig a un punto dentro de navmeshp.glb.');
+          return;
+        }
+        rig.object3D.position.y = hit.point.y;
+        sceneStatus.hidden = !assetFailed;
+      }
+
+      navMeshEl.addEventListener('model-loaded', prepareNavMesh);
+      // También funciona cuando model-loaded ocurrió antes de inicializar el script.
+      if (navMeshEl.getObject3D('mesh')) prepareNavMesh();
+
+      scene.querySelectorAll('[gltf-model]').forEach(entity => {
+        entity.addEventListener('model-error', () => {
+          assetFailed = true;
+          sceneStatus.hidden = false;
+          sceneStatus.textContent = 'No se pudo cargar parte del recorrido. Intenta recargar.';
+          if (entity === navMeshEl) navigationReady = false;
+          console.warn('No se pudo cargar el modelo:', entity.getAttribute('gltf-model'));
+        });
+      });
+
+      function tryMove(dx, dz) {
+        if (Math.abs(dx) + Math.abs(dz) < 0.000001) return false;
+        candidate.copy(rig.object3D.position);
+        candidate.x += dx;
+        candidate.z += dz;
+        origin.copy(candidate);
+        origin.y += maxStepUp;
+        raycaster.far = maxStepUp + maxStepDown;
+        raycaster.set(origin, down);
+        const hit = raycaster.intersectObject(navMesh, true)[0];
+        if (!hit) return false;
+        candidate.y = hit.point.y;
+        rig.object3D.position.copy(candidate);
+        return true;
+      }
+
+      function tryAxis(axis, amount) {
+        for (let attempt = 0; attempt < 3; attempt++) {
+          if (tryMove(axis === 'x' ? amount : 0, axis === 'z' ? amount : 0)) return;
+          amount *= 0.5;
+        }
+      }
+
+      function tick(now) {
+        // Evita saltos al volver de una pestaña inactiva o con pocos FPS.
+        const delta = Math.min(Math.max((now - lastTime) / 1000, 0), 0.05);
+        lastTime = now;
+        const menuOpen = siteMenu.classList.contains('is-open');
+        const look = cameraYaw.components['look-controls'];
+
+        if (look && !menuOpen) {
+          look.yawObject.rotation.y -= lookInput.x * 1.5 * delta;
+          const maxPitch = Math.PI / 2 - 0.1;
+          look.pitchObject.rotation.x = THREE.MathUtils.clamp(
+            look.pitchObject.rotation.x + lookInput.y * 1.5 * delta,
+            -maxPitch, maxPitch
+          );
+        }
+
+        input.set(0, 0);
+        if (!menuOpen) {
+          if (keys.has('w') || keys.has('arrowup')) input.y += 1;
+          if (keys.has('s') || keys.has('arrowdown')) input.y -= 1;
+          if (keys.has('a') || keys.has('arrowleft')) input.x -= 1;
+          if (keys.has('d') || keys.has('arrowright')) input.x += 1;
+          input.x += nippleVector.x;
+          input.y += nippleVector.y;
+        }
+
+        startPosition.copy(rig.object3D.position);
+        const activeCamera = camera.getObject3D('camera');
+        if (navigationReady && activeCamera && input.lengthSq() > 0) {
+          input.normalize();
+          activeCamera.getWorldDirection(forward);
+          forward.y = 0;
+          forward.normalize();
+          right.crossVectors(forward, up).normalize();
+          moveVector.copy(forward).multiplyScalar(input.y).addScaledVector(right, input.x);
+
+          const distance = speed * delta;
+          // Pasos cortos para respetar los bordes y huecos de la malla caminable.
+          const subSteps = Math.max(8, Math.ceil(distance / 0.025));
+          const dx = moveVector.x * distance / subSteps;
+          const dz = moveVector.z * distance / subSteps;
+          for (let step = 0; step < subSteps; step++) {
+            if (!tryMove(dx, dz)) {
+              tryAxis('x', dx);
+              tryAxis('z', dz);
+            }
+          }
+        }
+
+        displacement.copy(rig.object3D.position).sub(startPosition);
+        displacement.y = 0;
+        const didMove = displacement.lengthSq() > 0.00000001;
+        setWalking(didMove);
+        if (didMove) {
+          const targetRotation = Math.atan2(displacement.x, displacement.z) + Math.PI;
+          const difference = targetRotation - player.object3D.rotation.y;
+          const shortestAngle = Math.atan2(Math.sin(difference), Math.cos(difference));
+          player.object3D.rotation.y += shortestAngle * (1 - Math.exp(-10 * delta));
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    // No depende de window.load: loaded puede haber ocurrido ya en A-Frame.
+    if (scene.hasLoaded) {
+      initializeMovement();
+    } else {
+      scene.addEventListener('loaded', initializeMovement, { once: true });
+    }
+  </script>
 </body>
 </html>
