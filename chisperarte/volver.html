@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; img-src 'self'; style-src 'self' 'sha256-E65H2bPk9YqaivUPAK7VV4HaR/7vYIKVnnNZ5mybiTA='; script-src 'sha256-hulhjtNjyl1/Lw0XnSJEYa4c+JW9SxO7t+DeTygaCLs='">
+  <title>Volver a ChisperArte · Colectivo Chispero</title>
+  <link rel="stylesheet" href="./chispero.css">
+  <style>header,main,footer{max-width:940px}header{padding-block:clamp(1.2rem,4vh,3rem)}.portada{grid-template-columns:minmax(0,1fr) 25%;padding:clamp(1.45rem,5vw,3.3rem);gap:3rem}.insignia{width:min(92%,184px);overflow:hidden}h1{font-size:clamp(2rem,5vw,3.5rem);margin:.3em 0 .45em}p{line-height:1.55}.boton[hidden]{display:none}.boton{margin-top:1.45rem;text-align:center}#ayuda{color:#233763;margin:1.5rem auto 2.2rem;max-width:66ch;padding:0 1rem;border-left:4px solid #fb7213;font-size:1rem}footer{font-size:.94rem}@media(max-width:760px){.portada{grid-template-columns:1fr;gap:1.15rem}.insignia{width:5.2rem;justify-self:start}.boton{width:100%}header,footer{gap:.7rem}}</style>
+</head>
+<body>
+  <header>
+    <a class="marca" href="./">Chisper<span>Arte</span></a>
+    <nav aria-label="Información"><a href="./privacidad.html">Privacidad</a></nav>
+  </header>
+  <main>
+    <section class="portada" aria-labelledby="paso">
+      <div>
+        <p class="firma">Colectivo Chispero</p>
+        <h1 id="paso">Vuelve a ChisperArte</h1>
+        <p id="detalle">Abre la app en tu teléfono para continuar. Si estabas iniciando sesión, vuelve a elegir tu cuenta en ChisperArte.</p>
+        <a class="boton" id="abrir" hidden>Volver a la app</a>
+      </div>
+      <div class="insignia"><img src="./chispero.png" alt="" width="1296" height="1296"></div>
+    </section>
+    <p id="ayuda">Si el botón no abre la app, toca el icono de ChisperArte en tu teléfono. Para conectar Gmail entra en Más → Ajustes y elige Conectar Gmail.</p>
+  </main>
+  <footer><span>Colectivo Chispero</span><a href="./">Acerca de ChisperArte</a></footer>
+  <script>(() => {
+  'use strict';
+  const elemento = id => document.getElementById(id);
+  const abrir = elemento('abrir');
+  const limpiar = () => history.replaceState(null, '', location.pathname);
+  const explicar = (titulo, texto, consejo) => {
+    elemento('paso').textContent = titulo;
+    elemento('detalle').textContent = texto;
+    elemento('ayuda').textContent = consejo;
+  };
+  const manual = () => {
+    abrir.hidden = true;
+    abrir.removeAttribute('href');
+    explicar('Abre ChisperArte en tu teléfono',
+      'Abre la app desde su icono y vuelve a iniciar el acceso ahí.',
+      'Para conectar Gmail, entra en Más → Ajustes y elige Conectar Gmail. Usa la cuenta con la que entraste a ChisperArte.');
+  };
+  if (window.self !== window.top) {
+    limpiar();
+    manual();
+    return;
+  }
+  const consulta = new URLSearchParams(location.search);
+  const fragmento = new URLSearchParams(location.hash.slice(1));
+  const fallo = [consulta, fragmento].some(p =>
+    ['error', 'error_code', 'error_description'].some(c => p.has(c)));
+  const tipo = fragmento.get('type');
+  const codigo = consulta.get('code') || '';
+  const volver = ruta => {
+    const alternativa = 'https://chispero.org/chisperarte/volver.html?abrir=manual';
+    abrir.href = 'intent://' + ruta + '#Intent;scheme=chisperarte;package=mx.chispero.chisperarte;S.browser_fallback_url=' +
+      encodeURIComponent(alternativa) + ';end';
+    abrir.hidden = false;
+  };
+  const soloCodigo = [...consulta.keys()].length === 1 && !location.hash &&
+    /^[A-Za-z0-9_-]{20,180}$/.test(codigo);
+  const recuperacion = !fallo && !location.search && tipo === 'recovery' &&
+    ['type', 'access_token', 'refresh_token'].every(k =>
+      fragmento.getAll(k).length === 1 && !!fragmento.get(k));
+  // La app permite pegar el enlace de recuperación desde la barra del navegador.
+  // Solamente en ese caso conservamos el fragmento hasta salir de la página.
+  if (!recuperacion) limpiar();
+  window.addEventListener('pagehide', () => {
+    if (recuperacion) limpiar();
+    abrir.removeAttribute('href');
+    abrir.hidden = true;
+  });
+  window.addEventListener('pageshow', evento => { if (evento.persisted) manual(); });
+  if (consulta.get('abrir') === 'manual') {
+    manual();
+  } else if (fallo) {
+    explicar('Inicia un nuevo intento',
+      'El acceso se canceló o el enlace ya no es válido. Vuelve a la app para empezar de nuevo.',
+      'Si querías conectar Gmail, entra en Más → Ajustes → Conectar Gmail. Si querías iniciar sesión, elige Continuar con Google. Evita recargar el enlace anterior.');
+    volver('inicio');
+  } else if (recuperacion) {
+    explicar('Recupera tu cuenta',
+      'Copia la dirección completa desde la barra del navegador. Vuelve a ChisperArte y pégala en «Enlace final o código de recuperación».',
+      'Ese enlace es privado. Úsalo solo en la app, no lo compartas con nadie y borra el portapapeles al terminar.');
+    abrir.textContent = 'Ya copié el enlace. Volver a la app';
+    volver('inicio');
+  } else if (soloCodigo) {
+    explicar('Continúa en ChisperArte',
+      'Toca el botón en el mismo teléfono donde empezaste el acceso. La app completará la conexión con Google.',
+      'Si la app se cerró o el acceso caducó, empieza otra vez desde ChisperArte. Cada enlace se usa una sola vez.');
+    volver('auth/callback?code=' + encodeURIComponent(codigo));
+    abrir.addEventListener('click', () => setTimeout(manual, 1500), {once:true});
+  } else if (tipo === 'signup' || tipo === 'email_change' || tipo === 'invite') {
+    explicar('Vuelve a tu cuenta',
+      'Abre ChisperArte e inicia sesión con el correo que acabas de confirmar.',
+      'Si la app no se abre con el botón, búscala en tu teléfono y entra desde su icono.');
+    volver('inicio');
+  } else if (tipo === 'recovery') {
+    explicar('Solicita otro enlace',
+      'El enlace de recuperación está incompleto. Abre la app y solicita otro con tu correo.',
+      'Abre solo el mensaje más reciente y evita reenviarlo.');
+    volver('inicio');
+  } else {
+    volver('inicio');
+  }
+})();</script>
+</body>
+</html>
