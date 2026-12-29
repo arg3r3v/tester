@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Política de privacidad y datos de Google · ChisperArte</title>
+  <meta name="description" content="Qué información usa ChisperArte, cómo se conecta Gmail, cómo revocar permisos y cómo solicitar que eliminemos tu cuenta.">
+  <link rel="stylesheet" href="./chispero.css">
+</head>
+<body>
+  <header><a class="marca" href="./">Chisper<span>Arte</span></a>
+    <nav aria-label="Principal"><a href="./">Inicio</a><a href="#eliminacion">Eliminar mi cuenta</a></nav>
+  </header>
+  <main>
+    <article>
+      <p class="firma">Colectivo Chispero · ChisperArte</p>
+      <h1>Política de privacidad</h1>
+      <p>Actualizada el 29 de diciembre de 2026</p>
+      <p>El Colectivo Chispero desarrolla ChisperArte y atiende las solicitudes sobre los datos de la aplicación en <a href="mailto:chisperoestudiocreativo@gmail.com">chisperoestudiocreativo@gmail.com</a>.</p>
+      <p class="indice">Puedes consultar convocatorias como invitado. Para usar tu cuenta de Google basta con iniciar sesión. Conectar Gmail para enviar postulaciones es una decisión aparte. Puedes <a href="#google">consultar los permisos</a>, <a href="#revocar">revocar el acceso</a> o <a href="#eliminacion">solicitar que eliminemos tus datos</a>.</p>
+      <h2 id="google">Qué datos de Google usamos</h2>
+      <p><strong>Inicio de sesión.</strong> Si eliges «Continuar con Google», Google comparte tu identificador de cuenta, correo electrónico, estado de verificación y datos básicos de perfil, que pueden incluir nombre y foto. Supabase gestiona el acceso y vincula esta identidad con tu cuenta para que puedas recuperar tu información en otros dispositivos.</p>
+      <p><strong>Envío opcional con Gmail.</strong> Si conectas Gmail pedimos el permiso <code>gmail.send</code> para enviar desde tu propia cuenta. Comprobamos que la dirección de Google corresponda a tu sesión. La aplicación no solicita permiso para consultar mensajes recibidos, leer contactos ni administrar tu buzón.</p>
+      <p>Al pulsar «Enviar con Gmail», tu dispositivo transmite a Gmail el destinatario, asunto, texto y adjuntos que elegiste para esa postulación. El destinatario verá tu dirección de correo, incluso si firmas con seudónimo. Revisa antes los requisitos de anonimato. Si Gmail confirma el envío, la aplicación puede guardar la fecha y el estado de la postulación en el historial, sin copiar allí el mensaje ni sus archivos.</p>
+      <p>La aplicación conserva la sesión y la autorización de envío en el almacenamiento protegido del teléfono. Para renovar el acceso cuando elijas enviar, una función privada de Supabase recibe el permiso renovable, lo intercambia con Google y comprueba la identidad y el permiso. Esa función no almacena el permiso renovable ni recibe el cuerpo del correo o los archivos. ChisperArte no guarda tu contraseña de Google.</p>
+      <p><strong>Otra opción.</strong> Al tocar «Abrir en mi app de correo», compartes los campos y adjuntos con la aplicación de correo que elijas. Revisas y envías el mensaje allí. Abrir el borrador no confirma su envío.</p>
+      <p>Usamos los datos que obtenemos de las API de Google para las funciones que solicitas. No los vendemos ni los usamos para publicidad, para entrenar modelos de IA o para elaborar perfiles publicitarios. Su uso y transferencia se rigen por la <a href="https://developers.google.com/terms/api-services-user-data-policy">política de datos de usuario de los servicios de API de Google</a>, incluidos sus requisitos de uso limitado.</p>
+      <h2 id="revocar">Cómo desconectar Gmail</h2>
+      <p>En ChisperArte, elige «Desconectar Gmail» en Ajustes o en una postulación para quitar el permiso guardado en ese dispositivo. Cerrar sesión también lo elimina. Para retirar la autorización desde Google, abre <a href="https://myaccount.google.com/connections">las conexiones de tu cuenta</a>, busca la conexión de ChisperArte y retira su acceso. Si inicias sesión solo con Google, retirar esa conexión puede obligarte a autorizar el acceso de nuevo.</p>
+      <h2>Tus obras, documentos y búsquedas</h2>
+      <ul>
+        <li>Las búsquedas en lenguaje natural se interpretan en el dispositivo. Como invitado, tus preferencias y tus datos locales quedan en ese dispositivo.</li>
+        <li>Con una cuenta, el perfil artístico, las preferencias, las convocatorias guardadas, notas, tareas, fichas de obra, historial y textos que elijas guardar se sincronizan mediante Supabase. Los informes de errores se comparten con el equipo de revisión.</li>
+        <li>Los archivos que subas a tu carpeta se guardan en almacenamiento privado de Supabase. Los enlaces temporales para abrirlos caducan a los 90 segundos. Quien reciba uno podría acceder al archivo mientras siga vigente.</li>
+        <li>Para adjuntar desde el teléfono o Google Drive usas el selector del dispositivo. Solo recibimos los archivos elegidos. Adjuntar un archivo al correo no lo añade a la carpeta privada. Evita incluir información sensible que la convocatoria no solicite.</li>
+        <li>Los formularios y las bases de los organizadores se abren en servicios externos. Lo que decidas entregarles está sujeto a sus propias políticas.</li>
+      </ul>
+      <h2>Notificaciones y sugerencias opcionales</h2>
+      <p>Solo si activas avisos remotos, Supabase guarda un identificador de notificaciones asociado con tu cuenta. Expo y Firebase Cloud Messaging lo usan para entregar avisos genéricos en Android. Si eliges recomendaciones, comparamos tus preferencias con las convocatorias. Puedes cancelar los avisos desde Cuenta. Los recordatorios locales pueden mostrar el título de una convocatoria en la pantalla bloqueada.</p>
+      <p>En la beta profesional para mayores de 18 años en México puedes solicitar una sugerencia de redacción con Gemini. Tras tu aceptación, Supabase comprueba tu sesión y comparte con Gemini categorías de requisitos y archivos, tipo de convocatoria e indicación de anonimato. La aplicación agrega tus datos en el teléfono. No enviamos a Gemini tu identidad, tu semblanza, tus mensajes, tus obras, nombres de archivos ni datos obtenidos de Gmail.</p>
+      <p>Para revisar convocatorias, el equipo también puede usar Gemini con términos y cifras de bases públicas. En el nivel gratuito Google puede conservar y revisar las entradas para mejorar sus servicios. Consulta las <a href="https://ai.google.dev/gemini-api/terms">condiciones de Gemini</a> y la <a href="https://policies.google.com/privacy">política de privacidad de Google</a>. Puedes usar la redacción local sin activar Gemini.</p>
+      <h2>Conservación</h2>
+      <p>Los datos de cuenta y archivos se conservan mientras uses el servicio y hasta que los elimines o se tramite su cancelación, salvo obligaciones de conservación aplicables. En Android, los borradores con sesión quedan protegidos en el dispositivo por cuenta, incluso si cierras sesión. Puedes descartarlos en la ficha. Al sincronizar una postulación finalizada se limpia su borrador. Los borradores de invitado duran mientras la app está abierta en ese modo.</p>
+      <p>Tras el intento de envío directo se elimina el mensaje temporal. Al iniciar, la app intenta borrar copias de adjuntos de más de 24 horas. Las copias que guardan Gmail, otras aplicaciones de correo o los destinatarios se administran por separado. Eliminar tu cuenta de ChisperArte no elimina correos que ya enviaste.</p>
+      <h2 id="eliminacion">Consultar, corregir o eliminar tus datos</h2>
+      <p>Para solicitar la eliminación, abre <strong>Cuenta → Solicitar eliminación de mi cuenta</strong> o <a href="mailto:chisperoestudiocreativo@gmail.com?subject=ChisperArte%20-%20Eliminar%20mi%20cuenta">escríbenos desde el correo registrado</a>. La solicitud queda pendiente hasta que el equipo verifique tu identidad y tramite la eliminación de la cuenta, archivos, notas, suscripciones e historial en la nube. Para retirar información local, borra los datos de la aplicación o del navegador después de guardar lo que quieras conservar.</p>
+      <p>Para acceder a tus datos, rectificarlos, cancelarlos, oponerte a su uso, limitar su divulgación o retirar tu consentimiento, envía tu nombre, un medio para responderte, los datos a los que te refieres y qué solicitas a <a href="mailto:chisperoestudiocreativo@gmail.com?subject=ChisperArte%20-%20Privacidad">chisperoestudiocreativo@gmail.com</a>. Te indicaremos cómo acreditar tu identidad o representación y si se requiere información adicional. No envíes contraseñas ni códigos de acceso.</p>
+      <h2>Cambios en la política</h2>
+      <p>Publicaremos aquí los cambios y la fecha de actualización. Cuando una nueva finalidad requiera tu consentimiento, te lo pediremos antes de usar los datos para ella.</p>
+    </article>
+  </main>
+  <footer><strong>Colectivo Chispero</strong><a href="./">Volver a ChisperArte</a><a href="mailto:chisperoestudiocreativo@gmail.com">chisperoestudiocreativo@gmail.com</a></footer>
+</body></html>
